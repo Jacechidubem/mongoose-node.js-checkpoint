@@ -1,0 +1,13 @@
+// models/person.js
+// Mongoose schema & model for Person
+
+const mongoose = require('mongoose');
+
+const personSchema = new mongoose.Schema({
+  name: { type: String, required: true }, // required name
+  age: Number,                             // optional age
+  favoriteFoods: [String]                  // array of strings
+});
+
+// Export the Person model
+module.exports = mongoose.model('Person', personSchema);
